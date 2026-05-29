@@ -1,0 +1,9 @@
+services:
+  tapo-bridge:
+    build: .
+    image: tapo-rtmp-bridge:latest
+    container_name: tapo-bridge
+    restart: unless-stopped
+    env_file:
+      - .env
+    # No ports published — the container only makes outbound RTSP+RTMP connections.
